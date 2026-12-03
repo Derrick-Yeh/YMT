@@ -139,7 +139,7 @@ const $=id=>document.getElementById(id);
 const S=DATA.sites,DY=DATA.days;
 const md=s=>s.split('/').map(Number),cmp=(a,b)=>{const x=md(a),y=md(b);return x[0]-y[0]||x[1]-y[1]};
 const gm=a=>`<a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" title="${a}">📍</a>`;
-$('memA').textContent=MEM.A;$('memB').textContent=MEM.B;$('memC').textContent=MEM.C;$('memS').textContent=MEM.S;
+$('memA').textContent=MEM.A;$('memB').textContent=MEM.B;$('memC').textContent=MEM.C;
 function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'overview'));show(location.hash.slice(1)||'overview');
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
