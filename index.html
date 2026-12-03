@@ -63,7 +63,7 @@ ul.asm{margin:0;padding-left:18px;line-height:1.8}
 .sdh b{font-size:16px}.sdh small{display:block;color:var(--mute)}
 .gc{border-left:4px solid var(--A);padding:4px 10px;border-radius:0}.gc.B{border-color:var(--B)}.gc.off{opacity:.55}
 .gc.C{border-color:#7048e8}.gc.S{border-color:#e67700}.gc .hd{font-size:12px;color:var(--mute);margin-bottom:4px}.gc ol{margin:0;padding-left:20px;line-height:1.75}.gc .pf{font-size:13px;font-weight:700;color:#1f4e79;margin:2px 0 4px}.gc .pc{font-size:11.5px;color:#868e96;line-height:1.3;margin-top:4px}.gc .ap{font-size:12px;font-weight:700;color:#495057;margin:4px 0 0}.gc .ap.lu{color:#a76100;font-weight:500}.gc .tr{font-size:12px;margin-top:4px}.gc .tr.rent{color:#7048e8;font-weight:700}
-.gc ul.sl2{list-style:none;margin:2px 0;padding:0;line-height:1.85;font-size:14px}.gc ul.sl2 li b:first-child{display:inline-block;width:44px;color:#495057}.gc ul.sl2 .pc{margin-left:6px;font-size:11.5px;color:#868e96}.gc ul.sl2 li.lu{color:#a76100;font-size:12px}.gc .ft{font-size:12px;color:#495057;margin-top:4px}.gc .st{font-size:12px;color:#495057}.gc .nt{font-size:12px;color:#c2410c;margin-top:2px}
+.sd{scroll-margin-top:120px}.gc ul.sl2 li.hit{background:#fff3bf;outline:2px solid #f08c00;border-radius:4px;transition:background .3s}.gc ul.sl2{list-style:none;margin:2px 0;padding:0;line-height:1.85;font-size:14px}.gc ul.sl2 li b:first-child{display:inline-block;width:44px;color:#495057}.gc ul.sl2 .pc{margin-left:6px;font-size:11.5px;color:#868e96}.gc ul.sl2 li.lu{color:#a76100;font-size:12px}.gc .ft{font-size:12px;color:#495057;margin-top:4px}.gc .st{font-size:12px;color:#495057}.gc .nt{font-size:12px;color:#c2410c;margin-top:2px}
 a.gm{text-decoration:none;margin-left:4px}
 @media(max-width:720px){.sd{grid-template-columns:1fr !important}.sdh{display:flex;gap:8px;align-items:baseline}.sdh small{display:inline}}
 details.dtl{margin-top:6px;font-size:12px}details.dtl summary{cursor:pointer;color:#1971c2}details.dtl table td{padding:3px 4px;font-size:12px;border-bottom:1px dashed #eee}.dtl .w td{background:#fff9db}.dtl .r td{background:#f3f0ff}
@@ -81,7 +81,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
  <div class="kpis" id="kpis"></div>
  <div class="card" style="margin-bottom:14px"><h2>分組總覽（北・中・南）</h2><div style="overflow-x:auto"><table><thead><tr><th>位置</th><th>組</th><th>成員</th><th>區域</th><th style="text-align:right">站數／台數</th><th>完成日</th></tr></thead><tbody class="gsum"></tbody></table></div><h2 style="margin-top:14px">12/7、12/8 東京・神奈川・埼玉（當日人員）</h2><div style="overflow-x:auto"><table><thead><tr><th>日期</th><th>組</th><th>當日成員</th><th>站點</th><th style="text-align:right">站數／台數</th><th>交通／當晚</th></tr></thead><tbody class="gpre"></tbody></table></div><div class="note">12/8 起 A、B 組為固定成員；C 組 12/9 起 BARRY 加入為固定成員（亞文 12/9 回台灣）。</div></div>
  <div class="g2">
-  <div class="card" style="position:relative"><h2>全國分佈 <span style="font-weight:400;color:var(--mute);font-size:12px">滾輪縮放｜拖曳移動｜雙擊還原｜放大後顯示營業所名稱</span></h2><div class="zbtn"><button data-z="in" title="放大">＋</button><button data-z="out" title="縮小">－</button><button data-z="reset" title="還原">⟲</button></div><svg id="main"></svg><div class="legend" id="leg"></div></div>
+  <div class="card" style="position:relative"><h2>全國分佈 <span style="font-weight:400;color:var(--mute);font-size:12px">點選站點→跳到維修排程當天｜滾輪縮放｜拖曳移動｜雙擊還原</span></h2><div class="zbtn"><button data-z="in" title="放大">＋</button><button data-z="out" title="縮小">－</button><button data-z="reset" title="還原">⟲</button></div><svg id="main"></svg><div class="legend" id="leg"></div></div>
   <div style="display:flex;flex-direction:column;gap:14px">
    <div class="card" style="border-color:#ffd8a8;background:#fffaf3"><h2 style="color:#c2410c">12/2 清單重點</h2><ul class="asm" style="font-size:12px" id="hl"></ul></div>
    <div class="card"><h2>各都府縣台數 <span style="font-weight:400;color:var(--mute);font-size:12px">粗體＝重點都縣（≥10台或≥2站）；藍＝A、綠＝B、紫＝C 組</span></h2><div class="bars" id="bars"></div></div>
@@ -114,6 +114,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <section id="v-log">
  <div class="card"><h2>資料來源</h2><div class="note">ETG-JP｜站點清單：YMT 2026/12/2 版（114 站／632 台；香川センター 3 台併入松山南営業所處理）。排程由 eTreego 規劃，交通時間為估算，出發前請以乗換案内／Google Maps 再確認。地圖位置為市區町村概略位置，實際地址以清單為準。客戶聯絡人等資訊不公開於本網頁。</div></div>
  <div class="card"><h2>版本紀錄</h2><table><thead><tr><th style="width:150px">更新時間</th><th>更新內容</th></tr></thead><tbody>
+  <tr><td><b>2026/12/03 20:45</b></td><td>全國總覽地圖與各都縣地圖：點選站點自動跳到「維修排程」該日，並以黃色標示該站。</td></tr>
   <tr><td><b>2026/12/03 18:55</b></td><td>每日行程簡化：每站一行（開始時間・站名・台數・縣市），午休一行，交通與住宿合併一行；原表單備考與備註移至「站點清單」及「細部時程」，不再重複顯示。版本紀錄去除重複。</td></tr>
   <tr><td><b>2026/12/03 18:45</b></td><td>分組總覽加註 12/7、12/8 各組當日成員、站點、站數／台數與交通・住宿。</td></tr>
   <tr><td><b>2026/12/03 18:35</b></td><td>全國總覽與維修排程頁新增「分組總覽（北・中・南）」表：位置、組別、成員、區域、站數／台數、完成日。</td></tr>
@@ -155,6 +156,9 @@ const $=id=>document.getElementById(id);
 const S=DATA.sites,DY=DATA.days;
 const md=s=>s.split('/').map(Number),cmp=(a,b)=>{const x=md(a),y=md(b);return x[0]-y[0]||x[1]-y[1]};
 const gm=a=>`<a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" title="${a}">📍</a>`;
+function goSched(s){$('sg').value='';renderDays();location.hash='sched';show('sched');
+ setTimeout(()=>{const row=document.getElementById('day-'+s.d.replace('/','-'));if(!row)return;row.scrollIntoView({behavior:'smooth',block:'start'});
+ const li=row.querySelector(`li[data-n="${s.name}"]`);if(li){li.classList.add('hit');setTimeout(()=>li.classList.remove('hit'),4000)}},60)}
 $('memA').textContent=MEM.A;$('memB').textContent=MEM.B;$('memC').textContent=MEM.C;
 function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'overview'));show(location.hash.slice(1)||'overview');
@@ -177,7 +181,7 @@ function drawBase(svg,P,fillFn,strokeFn){DATA.prefs.forEach(p=>{const d='M'+p.pt
  e.addEventListener('mousemove',ev=>showTip(ev,`<b>${p.name}</b><br>${byA[p.name]?byA[p.name]+' 台／'+(cntU[p.name]||0)+' 站':'無站點'}`));e.addEventListener('mouseleave',hideTip)})}
 const sched=s=>`${s.g} 組 ${s.d}（${s.w}）`;
 function bubble(svg,s,x,y,r,label,num){const c=el('circle',{cx:x,cy:y,r,class:'bub '+s.g},svg);
- c.addEventListener('mousemove',ev=>showTip(ev,`<b>${s.name}</b>（${s.n} 台）<br>${s.addr}<br>📅 維修排程：${sched(s)}${s.raw?'<br>📋 '+s.raw:''}`));c.addEventListener('mouseleave',hideTip);c.dataset.i=s.i;
+ c.addEventListener('mousemove',ev=>showTip(ev,`<b>${s.name}</b>（${s.n} 台）<br>${s.addr}<br>📅 維修排程：${sched(s)}${s.raw?'<br>📋 '+s.raw:''}`));c.addEventListener('mouseleave',hideTip);c.dataset.i=s.i;if(svg.id==='pmap'){c.style.cursor='pointer';c.addEventListener('click',()=>goSched(s))}
  if(num!=null){const t=el('text',{x,y:y+4,'text-anchor':'middle',class:'num','font-size':r>11?12:10},svg);t.textContent=num}
  if(label){const t=el('text',{x:x+r+4,y:y+4,class:'lbl'},svg);t.textContent=label}return c}
 const nA=S.filter(s=>s.g==='A'),nB=S.filter(s=>s.g==='B'),nC=S.filter(s=>s.g==='C');
@@ -204,7 +208,7 @@ function enableZoom(svg,btnBox){
  let drag=null;
  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:v.slice()};svg.setPointerCapture(e.pointerId);svg.style.cursor='grabbing'});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width*v[2],dy=(e.clientY-drag.y)/r.height*v[3];v=[drag.v[0]-dx,drag.v[1]-dy,v[2],v[3]];set();if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)hideTip()});
- const up=()=>{drag=null;svg.style.cursor='grab'};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ const up=e=>{const moved=drag&&e&&e.clientX!=null?Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y):99;drag=null;svg.style.cursor='grab';if(e&&e.type==='pointerup'&&moved<5){const c=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('bub'));if(c){hideTip();goSched(S[c.dataset.i])}}};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
  svg.addEventListener('dblclick',()=>{v=base.slice();set()});
  btnBox.querySelectorAll('button').forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==='reset'){v=base.slice();set();return}zoom(z==='in'?1/1.5:1.5,v[0]+v[2]/2,v[1]+v[3]/2)});
 }
@@ -260,13 +264,13 @@ function renderDays(){const fg=$('sg').value,G0=fg?[fg]:['A','C','B'];
 
    const J=DATA.judge.find(x=>x.d===dd&&x.g===g),ST=DATA.steps.filter(x=>x.d===dd&&x.g===g);const bd=J?`<span class="jb ${J.st.startsWith('✅')?'ok':J.st.startsWith('△')?'mid':'ng'}">${J.st}</span>`:'';
    const st0=n=>{const r=ST.find(x=>x.typ==='作業'&&x.frm===n);return r?r.t0:''};const LU=ST.find(x=>x.typ==='午休');
-   const li=s=>`<li><b>${st0(s.name)}</b> ${s.short} <b>${s.n}</b>台${gm(s.addr)}<span class="pc">${s.city}</span></li>`;
+   const li=s=>`<li data-n="${s.name}"><b>${st0(s.name)}</b> ${s.short} <b>${s.n}</b>台${gm(s.addr)}<span class="pc">${s.city}</span></li>`;
    const am=ss.filter(s=>st0(s.name)&&st0(s.name)<'12:30'),pm=ss.filter(s=>!am.includes(s));
    const PF=[...new Set(ss.map(s=>s.pref))];const list=ss.length?`<div class="pf">${PF.join('・')}</div><ul class="sl2">${am.map(li).join('')}${LU?`<li class="lu">🍱 ${LU.t0}–${LU.t1} 午休</li>`:''}${pm.map(li).join('')}</ul>`:`<div class="st">${d.note||'—'}</div>`;
    const tl=ST.length?`<details class="dtl"><summary>細部時程</summary>${d.note?`<div class="st" style="margin:4px 0">ℹ ${d.note}</div>`:''}${J.flags?`<div class="warn">${J.flags}</div>`:''}<table>${ST.map(x=>`<tr class="${x.typ==='作業'?'w':(x.typ==='取車'||x.typ==='還車')?'r':''}"><td style="white-space:nowrap">${x.t0}${x.t1!==x.t0?'–'+x.t1:''}</td><td>${x.typ}</td><td>${x.frm===x.to?x.frm:x.frm+' → '+x.to}${x.km?`（約 ${x.km} km）`:''}</td><td>${x.mins?x.mins+' 分':''}</td><td>${x.desc}</td></tr>`).join('')}</table></details>`:'';
    const trs=d.tr&&d.tr!=='—'?(/取車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 取車】/,'取車 $1：'):/還車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 還車】/,'還車：').replace(/／【.*?還車】/,'／還車：'):(d.tr.startsWith('🚃')?d.tr:'🚗 開車')):'';
    return `<div class="gc ${g}${ss.length?'':' off'}"><div class="hd"><span class="tag t${g}">${g==='S'?'先發':g+' '+RG[g]}</span> ${ss.length?`${d.cnt} 站／${d.u} 台`:''}${bd}</div>${list}<div class="ft">${trs?trs+'　':''}🏨 ${d.stay}</div>${tl}</div>`};
-  return `<div class="sd${w==='日'?' sun':''}" style="grid-template-columns:80px repeat(${G.length},minmax(0,1fr))"><div class="sdh"><b>${dd}</b><small>（${w}）</small></div>${G.map(cell).join('')}</div>`}).join('')}
+  return `<div class="sd${w==='日'?' sun':''}" id="day-${dd.replace('/','-')}" style="grid-template-columns:80px repeat(${G.length},minmax(0,1fr))"><div class="sdh"><b>${dd}</b><small>（${w}）</small></div>${G.map(cell).join('')}</div>`}).join('')}
 $('sg').onchange=renderDays;renderDays();
 [...new Set(S.map(s=>s.pref))].forEach(p=>$('fp').insertAdjacentHTML('beforeend',`<option>${p}</option>`));
 function renderList(){const g=$('fg').value,p=$('fp').value,q=$('fq').value.trim();
