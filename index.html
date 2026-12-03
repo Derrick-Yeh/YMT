@@ -63,9 +63,9 @@ ul.asm{margin:0;padding-left:18px;line-height:1.8}
 .sdh b{font-size:16px}.sdh small{display:block;color:var(--mute)}
 .gc{border-left:4px solid var(--A);padding:4px 10px;border-radius:0}.gc.B{border-color:var(--B)}.gc.off{opacity:.55}
 .gc.C{border-color:#7048e8}.gc.S{border-color:#e67700}.gc .hd{font-size:12px;color:var(--mute);margin-bottom:4px}.gc ol{margin:0;padding-left:20px;line-height:1.75}.gc .pf{font-size:13px;font-weight:700;color:#1f4e79;margin:2px 0 4px}.gc .pc{font-size:11.5px;color:#868e96;line-height:1.3;margin-top:4px}.gc .ap{font-size:12px;font-weight:700;color:#495057;margin:4px 0 0}.gc .ap.lu{color:#a76100;font-weight:500}.gc .tr{font-size:12px;margin-top:4px}.gc .tr.rent{color:#7048e8;font-weight:700}
-.gc .st{font-size:12px;color:#495057}.gc .nt{font-size:12px;color:#c2410c;margin-top:2px}
+.gc ul.sl2{list-style:none;margin:2px 0;padding:0;line-height:1.85;font-size:14px}.gc ul.sl2 li b:first-child{display:inline-block;width:44px;color:#495057}.gc ul.sl2 .pc{margin-left:6px;font-size:11.5px;color:#868e96}.gc ul.sl2 li.lu{color:#a76100;font-size:12px}.gc .ft{font-size:12px;color:#495057;margin-top:4px}.gc .st{font-size:12px;color:#495057}.gc .nt{font-size:12px;color:#c2410c;margin-top:2px}
 a.gm{text-decoration:none;margin-left:4px}
-@media(max-width:720px){.sd{grid-template-columns:1fr}.sdh{display:flex;gap:8px;align-items:baseline}.sdh small{display:inline}}
+@media(max-width:720px){.sd{grid-template-columns:1fr !important}.sdh{display:flex;gap:8px;align-items:baseline}.sdh small{display:inline}}
 details.dtl{margin-top:6px;font-size:12px}details.dtl summary{cursor:pointer;color:#1971c2}details.dtl table td{padding:3px 4px;font-size:12px;border-bottom:1px dashed #eee}.dtl .w td{background:#fff9db}.dtl .r td{background:#f3f0ff}
 .ok{background:#e6f4ea;color:#2b8a3e}.mid{background:#fff3bf;color:#a76100}.ng{background:#ffe3e3;color:#c92a2a}.jb{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:700;margin-left:4px}
 .filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filt select,.filt input{padding:6px 8px;border:1px solid #ced4da;border-radius:6px;font-size:14px}
@@ -114,18 +114,14 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <section id="v-log">
  <div class="card"><h2>資料來源</h2><div class="note">ETG-JP｜站點清單：YMT 2026/12/2 版（114 站／632 台；香川センター 3 台併入松山南営業所處理）。排程由 eTreego 規劃，交通時間為估算，出發前請以乗換案内／Google Maps 再確認。地圖位置為市區町村概略位置，實際地址以清單為準。客戶聯絡人等資訊不公開於本網頁。</div></div>
  <div class="card"><h2>版本紀錄</h2><table><thead><tr><th style="width:150px">更新時間</th><th>更新內容</th></tr></thead><tbody>
+  <tr><td><b>2026/12/03 18:55</b></td><td>每日行程簡化：每站一行（開始時間・站名・台數・縣市），午休一行，交通與住宿合併一行；原表單備考與備註移至「站點清單」及「細部時程」，不再重複顯示。版本紀錄去除重複。</td></tr>
   <tr><td><b>2026/12/03 18:45</b></td><td>分組總覽加註 12/7、12/8 各組當日成員、站點、站數／台數與交通・住宿。</td></tr>
   <tr><td><b>2026/12/03 18:35</b></td><td>全國總覽與維修排程頁新增「分組總覽（北・中・南）」表：位置、組別、成員、區域、站數／台數、完成日。</td></tr>
   <tr><td><b>2026/12/03 18:25</b></td><td>網頁依北・中・南整理：每日行程欄位順序改為 A（北部）→ C（中部）→ B（南部），組別標籤、篩選、圖例、租車區間與完成日統一標示北／中／南。</td></tr>
   <tr><td><b>2026/12/03 18:10</b></td><td>每日行程加上當日都府縣（卡片上方）及各站所在縣市（站名上方）。</td></tr>
   <tr><td><b>2026/12/03 18:00</b></td><td>B 組與 C 組外縣市區域互換：B 組（俊聰、Paul、James）12/8 晚搭新幹線至岡山，12/9 起跑岡山・山陰・四國・九州，12/18 完成；C 組（BARRY、韻華（小葉）、Augr）12/9 一早搭あずさ至甲府，跑甲信・東海・近畿・廣島，12/17 完成。12/8 神奈川站點重新分配（大和上和田改 B 組、平塚改 C 組）。</td></tr>
   <tr><td><b>2026/12/03 17:40</b></td><td>BARRY 12/8 19:20 才抵達東京：C 組 12/8 神奈川作業後回東京住宿，12/9 與 BARRY 一早搭新幹線至岡山（約 11:00 開工）做岡山・倉敷 3 站後至松江；C 組後續松江→高知→愛媛→柳井・岩國→宇部→九州，12/18 完成。B 組改 12/16 神戸・明石・高砂（住岡山）、12/17 廣島 2 站後返程，12/17 完成。</td></tr>
-  <tr><td><b>2026/12/03 18:45</b></td><td>分組總覽加註 12/7、12/8 各組當日成員、站點、站數／台數與交通・住宿。</td></tr>
-  <tr><td><b>2026/12/03 18:35</b></td><td>全國總覽與維修排程頁新增「分組總覽（北・中・南）」表：位置、組別、成員、區域、站數／台數、完成日。</td></tr>
-  <tr><td><b>2026/12/03 18:25</b></td><td>網頁依北・中・南整理：每日行程欄位順序改為 A（北部）→ C（中部）→ B（南部），組別標籤、篩選、圖例、租車區間與完成日統一標示北／中／南。</td></tr>
-  <tr><td><b>2026/12/03 18:10</b></td><td>每日行程加上當日都府縣（卡片上方）及各站所在縣市（站名上方）。</td></tr>
-  <tr><td><b>2026/12/03 18:00</b></td><td>B 組與 C 組外縣市區域互換：B 組（俊聰、Paul、James）12/8 晚搭新幹線至岡山，12/9 起跑岡山・山陰・四國・九州，12/18 完成；C 組（BARRY、韻華（小葉）、Augr）12/9 一早搭あずさ至甲府，跑甲信・東海・近畿・廣島，12/17 完成。12/8 神奈川站點重新分配（大和上和田改 B 組、平塚改 C 組）。</td></tr>
-  <tr><td><b>2026/12/03 17:40</b></td><td>確認 A、B、C 組無區域限制後重新檢視：維持三組平均（A・B 12/17、C 12/18）。C 組四國依防予渡輪實際時刻調整：12/10 西条・今治・松山北・松山南（住大洲），12/11 大洲後搭 11:50 三津浜→柳井港（14:25 抵達）再做柳井・岩國。</td></tr>
+  <tr><td><b>2026/12/03 17:25</b></td><td>確認 A、B、C 組無區域限制後重新檢視：維持三組平均（A・B 12/17、C 12/18）。C 組四國依防予渡輪實際時刻調整：12/10 西条・今治・松山北・松山南（住大洲），12/11 大洲後搭 11:50 三津浜→柳井港（14:25 抵達）再做柳井・岩國。</td></tr>
   <tr><td><b>2026/12/03 17:10</b></td><td>三組平均化、週日休息：A 組加長野（上田・徳間）＋北陸（富山射水・白山・福井・敦賀），12/17 完成；B 組改甲府→名古屋→三重→近畿→岡山（含高砂・岡山・倉敷），12/17 完成；C 組 12/8 晚搭機至出雲（松江）會合 BARRY，12/9 起松江→高知→愛媛→廣島・山口→九州，12/18 完成。12/13（日）休息。</td></tr>
   <tr><td><b>2026/12/03 16:50</b></td><td>每日行程改為上午（12:30 前）／午休／下午（13:00 後）分段顯示，每站列出開始時間；細部時程加入午休，判定同步重算。大和下鶴間改由 B 組 12/8 處理（C 組 12/8 約 20:50 抵達岡山）。</td></tr>
   <tr><td><b>2026/12/03 16:30</b></td><td>12/7～12/8 以東京・神奈川・埼玉為主：B 組 12/7 加浦和文蔵；A 組 12/8 改做埼玉 6 站（熊谷取車），千葉改 12/9；B 組 12/8 加平塚；A 組改同一台車跑關東・東北（熊谷取→宇都宮還），12/14 完成。</td></tr>
@@ -146,7 +142,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
   <tr><td><b>2026/12/03 11:30</b></td><td>三重縣改由 A 組負責：A 組 12/18 敦賀→四日市（住伊勢）、12/19 伊勢神社→名古屋 5 站後回東京（A-3 改為北陸・東海）。B 組改從奈良開始（12/6 住奈良、B-1 奈良取車），後續行程全部提前一天，12/25 完成。A 組 331 台、B 組 301 台。</td></tr>
   <tr><td><b>2026/12/03 11:20</b></td><td>東京都內改以電車＋計程車為主：A 組 12/7 東京センター・東品川・品川東海・平和島＋川崎球場前、12/8 久が原・三軒茶屋・代田・練馬高野台・板橋北；A-1 首都圏租車改 12/9 千葉取車 → 12/12 八王子還車；神奈川・埼玉站點重新排序（完成日不變）。</td></tr>
   <tr><td><b>2026/12/03 11:10</b></td><td>12 月站點維修排程上線（依 YMT 12/2 站點清單）：南北分工（A 北／B 南，各 316 台）、分區租車當區還車、每日 09:00 抵達首站；A 組 12/7～12/24、B 組 12/7～12/26。11 月巡檢頁面移至「11 月巡檢（封存）」。</td></tr>
- </tbody></table><div class="note">每次改版新增一筆，最新在最上方。</div></div>
+</tbody></table><div class="note">每次改版新增一筆，最新在最上方。</div></div>
 </section>
 </main>
 <div id="tip"></div>
@@ -264,11 +260,12 @@ function renderDays(){const fg=$('sg').value,G0=fg?[fg]:['A','C','B'];
 
    const J=DATA.judge.find(x=>x.d===dd&&x.g===g),ST=DATA.steps.filter(x=>x.d===dd&&x.g===g);const bd=J?`<span class="jb ${J.st.startsWith('✅')?'ok':J.st.startsWith('△')?'mid':'ng'}">${J.st}</span>`:'';
    const st0=n=>{const r=ST.find(x=>x.typ==='作業'&&x.frm===n);return r?r.t0:''};const LU=ST.find(x=>x.typ==='午休');
-   const li=s=>`<li><div class="pc">${s.pref}${s.city?' '+s.city:''}</div><b>${st0(s.name)}</b> ${s.name}${gm(s.addr)} <b>${s.n}</b> 台${ST.filter(x=>x.typ==='作業'&&x.frm===s.name).length>1?' <span class="st">（跨午休）</span>':''}${s.raw?`<div class="st" style="color:#7048e8">📋 原表單：${s.raw}</div>`:''}${s.note&&s.note!==s.raw.split('｜')[0]?`<div class="st">📝 ${s.note}</div>`:''}</li>`;
+   const li=s=>`<li><b>${st0(s.name)}</b> ${s.short} <b>${s.n}</b>台${gm(s.addr)}<span class="pc">${s.city}</span></li>`;
    const am=ss.filter(s=>st0(s.name)&&st0(s.name)<'12:30'),pm=ss.filter(s=>!am.includes(s));
-   const PF=[...new Set(ss.map(s=>s.pref))];const list=ss.length?`<div class="pf">📍 ${PF.join('・')}</div>${am.length?`<div class="ap">☀ 上午（12:30 前）</div><ol>${am.map(li).join('')}</ol>`:''}${LU?`<div class="ap lu">🍱 午休 ${LU.t0}–${LU.t1}</div>`:''}${pm.length?`<div class="ap">🌇 下午（13:00 後）</div><ol start="${am.length+1}">${pm.map(li).join('')}</ol>`:''}`:`<div class="st">${d.note||'—'}</div>`;
-   const tl=ST.length?`<details class="dtl"><summary>細部時程（出發 ${J.dep}／最後作業 ${J.end}／抵達住宿 ${J.arr}${J.drive?`／開車約 ${Math.floor(J.drive/60)}h${String(J.drive%60).padStart(2,'0')}`:''}）${J.flags?`<br><span class="warn">${J.flags}</span>`:''}</summary><table>${ST.map(x=>`<tr class="${x.typ==='作業'?'w':(x.typ==='取車'||x.typ==='還車')?'r':''}"><td style="white-space:nowrap">${x.t0}${x.t1!==x.t0?'–'+x.t1:''}</td><td>${x.typ}</td><td>${x.frm===x.to?x.frm:x.frm+' → '+x.to}${x.km?`（約 ${x.km} km）`:''}</td><td>${x.mins?x.mins+' 分':''}</td><td>${x.desc}</td></tr>`).join('')}</table></details>`:'';
-   return `<div class="gc ${g}${ss.length?'':' off'}"><div class="hd"><span class="tag t${g}">${g==='S'?'先發':g+' '+RG[g]}</span> ${ss.length?`${d.cnt} 站／${d.u} 台／作業約 ${d.h} h`:''}${bd}</div>${list}${tl}${d.tr&&d.tr!=='—'?`<div class="tr${d.tr.includes('【')?' rent':''}">${d.tr.startsWith('🚃')?'':'🚗 '}${d.tr}</div>`:''}${ss.length&&d.note?`<div class="nt">${d.note}</div>`:''}<div class="st">🏨 當晚住宿：${d.stay}</div></div>`};
+   const PF=[...new Set(ss.map(s=>s.pref))];const list=ss.length?`<div class="pf">${PF.join('・')}</div><ul class="sl2">${am.map(li).join('')}${LU?`<li class="lu">🍱 ${LU.t0}–${LU.t1} 午休</li>`:''}${pm.map(li).join('')}</ul>`:`<div class="st">${d.note||'—'}</div>`;
+   const tl=ST.length?`<details class="dtl"><summary>細部時程</summary>${d.note?`<div class="st" style="margin:4px 0">ℹ ${d.note}</div>`:''}${J.flags?`<div class="warn">${J.flags}</div>`:''}<table>${ST.map(x=>`<tr class="${x.typ==='作業'?'w':(x.typ==='取車'||x.typ==='還車')?'r':''}"><td style="white-space:nowrap">${x.t0}${x.t1!==x.t0?'–'+x.t1:''}</td><td>${x.typ}</td><td>${x.frm===x.to?x.frm:x.frm+' → '+x.to}${x.km?`（約 ${x.km} km）`:''}</td><td>${x.mins?x.mins+' 分':''}</td><td>${x.desc}</td></tr>`).join('')}</table></details>`:'';
+   const trs=d.tr&&d.tr!=='—'?(/取車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 取車】/,'取車 $1：'):/還車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 還車】/,'還車：').replace(/／【.*?還車】/,'／還車：'):(d.tr.startsWith('🚃')?d.tr:'🚗 開車')):'';
+   return `<div class="gc ${g}${ss.length?'':' off'}"><div class="hd"><span class="tag t${g}">${g==='S'?'先發':g+' '+RG[g]}</span> ${ss.length?`${d.cnt} 站／${d.u} 台`:''}${bd}</div>${list}<div class="ft">${trs?trs+'　':''}🏨 ${d.stay}</div>${tl}</div>`};
   return `<div class="sd${w==='日'?' sun':''}" style="grid-template-columns:80px repeat(${G.length},minmax(0,1fr))"><div class="sdh"><b>${dd}</b><small>（${w}）</small></div>${G.map(cell).join('')}</div>`}).join('')}
 $('sg').onchange=renderDays;renderDays();
 [...new Set(S.map(s=>s.pref))].forEach(p=>$('fp').insertAdjacentHTML('beforeend',`<option>${p}</option>`));
