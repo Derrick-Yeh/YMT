@@ -79,6 +79,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <main>
 <section id="v-overview">
  <div class="kpis" id="kpis"></div>
+ <div class="card" style="margin-bottom:14px"><h2>分組總覽（北・中・南）</h2><div style="overflow-x:auto"><table><thead><tr><th>位置</th><th>組</th><th>成員</th><th>區域</th><th style="text-align:right">站數／台數</th><th>完成日</th></tr></thead><tbody class="gsum"></tbody></table></div></div>
  <div class="g2">
   <div class="card" style="position:relative"><h2>全國分佈 <span style="font-weight:400;color:var(--mute);font-size:12px">滾輪縮放｜拖曳移動｜雙擊還原｜放大後顯示營業所名稱</span></h2><div class="zbtn"><button data-z="in" title="放大">＋</button><button data-z="out" title="縮小">－</button><button data-z="reset" title="還原">⟲</button></div><svg id="main"></svg><div class="legend" id="leg"></div></div>
   <div style="display:flex;flex-direction:column;gap:14px">
@@ -94,6 +95,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
  </div>
 </section>
 <section id="v-sched">
+ <div class="card" style="margin-bottom:14px"><h2>分組總覽（北・中・南）</h2><div style="overflow-x:auto"><table><thead><tr><th>位置</th><th>組</th><th>成員</th><th>區域</th><th style="text-align:right">站數／台數</th><th>完成日</th></tr></thead><tbody class="gsum"></tbody></table></div></div>
  <div class="card"><h2>規劃原則</h2><ul class="asm">
   <li><b>期間：</b><b>12/6（日）</b>俊聰、鈞尉抵達東京。<b>12/7～12/8 以東京・神奈川・埼玉為主：</b>12/7 A 組（亞文、鈞尉、Paul、韻華（特助））東京南部＋川崎、B 組（俊聰、韻華（小葉）、Augr）東京西北部＋浦和；12/8 A 組（Marco、韻華（特助）、鈞尉）埼玉 6 站、B 組（俊聰、Paul、James）日野・相模原・神奈川センター・大和 2 站後搭新幹線至岡山、C 組（亞文、韻華（小葉）、Augr）橫須賀・葉山・平塚・橫浜泉後回東京，BARRY 19:20 抵達會合（亞文 12/9 回台灣）。<b>12/9 起</b>外縣市：B 組跑南部（岡山・山陰・四國・九州），C 組與 BARRY 一早搭あずさ至甲府跑甲信・東海・近畿・廣島。<b>A・C 組 12/17、B 組 12/18 完成；週日（12/13）休息。</b></li>
   <li><b>分工（北・中・南）：</b>三組各 3 人。<b>北部 A 組</b>（<span id="memA"></span>）：東京南部・川崎、埼玉、千葉、茨城、東北、栃木、新潟、長野、北陸；<b>中部 C 組</b>（<span id="memC"></span>）：神奈川（12/8）、山梨・岡谷、東海（愛知・三重）、近畿、廣島；<b>南部 B 組</b>（<span id="memB"></span>）：東京西北部・多摩・相模原・大和（12/7～12/8）、岡山・倉敷、山陰・四國、山口、九州。</li>
@@ -112,10 +114,12 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <section id="v-log">
  <div class="card"><h2>資料來源</h2><div class="note">ETG-JP｜站點清單：YMT 2026/12/2 版（114 站／632 台；香川センター 3 台併入松山南営業所處理）。排程由 eTreego 規劃，交通時間為估算，出發前請以乗換案内／Google Maps 再確認。地圖位置為市區町村概略位置，實際地址以清單為準。客戶聯絡人等資訊不公開於本網頁。</div></div>
  <div class="card"><h2>版本紀錄</h2><table><thead><tr><th style="width:150px">更新時間</th><th>更新內容</th></tr></thead><tbody>
+  <tr><td><b>2026/12/03 18:35</b></td><td>全國總覽與維修排程頁新增「分組總覽（北・中・南）」表：位置、組別、成員、區域、站數／台數、完成日。</td></tr>
   <tr><td><b>2026/12/03 18:25</b></td><td>網頁依北・中・南整理：每日行程欄位順序改為 A（北部）→ C（中部）→ B（南部），組別標籤、篩選、圖例、租車區間與完成日統一標示北／中／南。</td></tr>
   <tr><td><b>2026/12/03 18:10</b></td><td>每日行程加上當日都府縣（卡片上方）及各站所在縣市（站名上方）。</td></tr>
   <tr><td><b>2026/12/03 18:00</b></td><td>B 組與 C 組外縣市區域互換：B 組（俊聰、Paul、James）12/8 晚搭新幹線至岡山，12/9 起跑岡山・山陰・四國・九州，12/18 完成；C 組（BARRY、韻華（小葉）、Augr）12/9 一早搭あずさ至甲府，跑甲信・東海・近畿・廣島，12/17 完成。12/8 神奈川站點重新分配（大和上和田改 B 組、平塚改 C 組）。</td></tr>
   <tr><td><b>2026/12/03 17:40</b></td><td>BARRY 12/8 19:20 才抵達東京：C 組 12/8 神奈川作業後回東京住宿，12/9 與 BARRY 一早搭新幹線至岡山（約 11:00 開工）做岡山・倉敷 3 站後至松江；C 組後續松江→高知→愛媛→柳井・岩國→宇部→九州，12/18 完成。B 組改 12/16 神戸・明石・高砂（住岡山）、12/17 廣島 2 站後返程，12/17 完成。</td></tr>
+  <tr><td><b>2026/12/03 18:35</b></td><td>全國總覽與維修排程頁新增「分組總覽（北・中・南）」表：位置、組別、成員、區域、站數／台數、完成日。</td></tr>
   <tr><td><b>2026/12/03 18:25</b></td><td>網頁依北・中・南整理：每日行程欄位順序改為 A（北部）→ C（中部）→ B（南部），組別標籤、篩選、圖例、租車區間與完成日統一標示北／中／南。</td></tr>
   <tr><td><b>2026/12/03 18:10</b></td><td>每日行程加上當日都府縣（卡片上方）及各站所在縣市（站名上方）。</td></tr>
   <tr><td><b>2026/12/03 18:00</b></td><td>B 組與 C 組外縣市區域互換：B 組（俊聰、Paul、James）12/8 晚搭新幹線至岡山，12/9 起跑岡山・山陰・四國・九州，12/18 完成；C 組（BARRY、韻華（小葉）、Augr）12/9 一早搭あずさ至甲府，跑甲信・東海・近畿・廣島，12/17 完成。12/8 神奈川站點重新分配（大和上和田改 B 組、平塚改 C 組）。</td></tr>
@@ -245,6 +249,8 @@ showPref(0);
 const DL=[...new Set(DY.map(d=>d.d))].sort(cmp);
 const ord=g=>S.filter(s=>s.g===g).sort((a,b)=>cmp(a.d,b.d)||a.o-b.o);
 
+const AREA={A:'關東、東北、新潟、長野、北陸',C:'山梨、東海、近畿、廣島',B:'岡山、山陰、四國、山口、九州'};
+document.querySelectorAll('.gsum').forEach(tb=>tb.innerHTML=['A','C','B'].map(g=>{const L=S.filter(s=>s.g===g);return `<tr><td><b>${RG[g]}</b></td><td><span class="tag t${g}">${g} 組</span></td><td>${MEM[g]}</td><td>${AREA[g]}</td><td style="text-align:right"><b>${L.length}</b> 站／<b>${sum(L,s=>s.n)}</b> 台</td><td><b>${end(g)}</b></td></tr>`}).join('')+`<tr><td colspan="4" style="text-align:right;color:var(--mute)">合計</td><td style="text-align:right"><b>${S.length}</b> 站／<b>${sum(S,s=>s.n)}</b> 台</td><td></td></tr>`);
 const rent=[];DY.forEach(d=>{const m=d.tr.match(/【([ABC]-\d) (.+?) 取車】(.+)/);if(m)rent.push({g:d.g,id:m[1],area:m[2],from:`${d.d}（${d.w}） ${m[3].split('／')[0]}`});const r=d.tr.match(/【([ABC]-\d) 還車】(.+)/);if(r){const x=rent.find(z=>z.id===r[1]);if(x)x.to=`${d.d}（${d.w}） ${r[2]}`}});
 const RO={A:0,C:1,B:2};rent.sort((a,b)=>RO[a.g]-RO[b.g]||a.id.localeCompare(b.id));$('rent').innerHTML=rent.map(r=>`<tr><td><span class="tag t${r.g}">${r.id}</span> <small>${RG[r.g]}</small></td><td>${r.area}</td><td>${r.from}</td><td>${r.to||''}</td></tr>`).join('');
 function renderDays(){const fg=$('sg').value,G0=fg?[fg]:['A','C','B'];
