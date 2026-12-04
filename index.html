@@ -79,7 +79,7 @@ details.dtl{margin-top:6px;font-size:12px}details.dtl summary{cursor:pointer;col
 nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-width:700px){header{padding:10px 12px 0}nav a{padding:8px 10px;font-size:14px}main{padding:12px}}
 </style></head><body>
 <header><h1>YMT（ヤマト運輸）充電設備 日本站點分佈｜12 月站點維修</h1><p>ETG-JP｜站點清單 YMT 2026/12/2｜12/7 起外縣市（從東京出發）、12/15 起關東由外往內收斂（東京都最後）；12/21 全部完成、12/22 預備（週六下午預留、週日休）</p>
-<nav><a href="#overview" data-v="overview">全國總覽</a><a href="#prefs" data-v="prefs">各都縣</a><a href="#list" data-v="list">站點清單</a><a href="#sched" data-v="sched">維修排程（北・中・南）</a><a href="#log" data-v="log">版本紀錄／資料來源</a><a href="2026-11.html" style="border-bottom:3px dashed #adb5bd">11 月巡檢（封存）</a></nav></header>
+<nav><a href="#overview" data-v="overview">全國總覽</a><a href="#prefs" data-v="prefs">各都縣</a><a href="#list" data-v="list">站點清單</a><a href="#sched" data-v="sched">維修排程（北・中・南）</a><a href="#daily" data-v="daily">每日行程</a><a href="#log" data-v="log">版本紀錄／資料來源</a><a href="2026-11.html" style="border-bottom:3px dashed #adb5bd">11 月巡檢（封存）</a></nav></header>
 <main>
 <section id="v-overview">
  <div class="kpis" id="kpis"></div>
@@ -103,7 +103,10 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
  <div class="card" style="margin-bottom:14px"><h2>各組整體行程路線圖 <span style="font-weight:400;color:var(--mute);font-size:12px">實線＝當日作業順序｜虛線＝隔日移動｜標籤＝日期｜點站點→跳到當天</span></h2><div class="ovm"><div><h3 id="ovhA"></h3><div class="s" id="ovsA"></div><svg class="rmap" id="ovA"></svg></div><div><h3 id="ovhC"></h3><div class="s" id="ovsC"></div><svg class="rmap" id="ovC"></svg></div><div><h3 id="ovhB"></h3><div class="s" id="ovsB"></div><svg class="rmap" id="ovB"></svg></div></div></div>
  <div class="card" style="margin-bottom:14px"><h2>住宿一覽（各組每晚住宿縣＋人員） <span style="font-weight:400;color:var(--mute);font-size:12px">以縣為單位，實際城市可依作業動線訂房</span></h2><div style="overflow-x:auto"><table class="lodg"><thead><tr><th>日期（入住）</th><th>A 組 北部</th><th>C 組 中部</th><th>B 組 南部</th></tr></thead><tbody id="lodg"></tbody></table></div><div class="s" id="lodgsum" style="margin-top:6px;font-size:12px;color:var(--mute)"></div></div>
 
- <div class="card"><h2>每日行程</h2><div class="filt"><select id="sg"><option value="">三組（北・中・南）</option><option value="A">只看 A 組（北部）</option><option value="C">只看 C 組（中部）</option><option value="B">只看 B 組（南部）</option></select></div><div id="days"></div></div>
+
+</section>
+<section id="v-daily">
+ <div class="card"><h2>每日行程 <span style="font-weight:400;color:var(--mute);font-size:12px">直接連結：derrick-yeh.github.io/YMT/daily.html</span></h2><div class="filt"><select id="sg"><option value="">三組（北・中・南）</option><option value="A">只看 A 組（北部）</option><option value="C">只看 C 組（中部）</option><option value="B">只看 B 組（南部）</option></select></div><div id="days"></div></div>
 </section>
 <section id="v-list">
  <div class="card"><div class="filt"><select id="fg"><option value="">全部組別</option><option value="A">A 組（北部）</option><option value="C">C 組（中部）</option><option value="B">B 組（南部）</option></select><select id="fp"><option value="">全部都府縣</option></select><input id="fq" placeholder="搜尋營業所／地址"></div>
@@ -112,6 +115,8 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <section id="v-log">
  <div class="card"><h2>資料來源</h2><div class="note">ETG-JP｜站點清單：YMT 2026/12/2 版（114 站／632 台；香川センター 3 台併入松山南営業所處理）。排程由 eTreego 規劃，交通時間為估算，出發前請以乗換案内／Google Maps 再確認。地圖位置為市區町村概略位置，實際地址以清單為準。客戶聯絡人等資訊不公開於本網頁。</div></div>
  <div class="card"><h2>版本紀錄</h2><table><thead><tr><th style="width:150px">更新時間</th><th>更新內容</th></tr></thead><tbody>
+  <tr><td><b>2026/12/04 16:50</b></td><td>「每日行程」獨立成分頁，可直接開啟：derrick-yeh.github.io/YMT/daily.html（或 #daily；#daily-12-15 直接跳到該日）。</td></tr>
+  <tr><td><b>2026/12/04 16:40</b></td><td>住宿一覽 12/7、12/8 人員改依當日分組：12/7 A 組亞文・鈞尉・Paul・韻華（特助）、B 組俊聰・韻華（小葉）・Augr；12/8 C 組亞文・韻華（特助）・Augr＋BARRY 會合。</td></tr>
   <tr><td><b>2026/12/04 16:25</b></td><td>維修排程移除「規劃原則」與「租車區間」區塊（取還車資訊仍見每日卡片與細部時程）。</td></tr>
   <tr><td><b>2026/12/04 16:20</b></td><td>住宿地點改以縣（都府縣）呈現：住宿一覽、每日行程卡片的 🏨 欄位。</td></tr>
   <tr><td><b>2026/12/04 16:10</b></td><td>韻華（特助）改為 12/10 作業後離開：C 組 12/10 BARRY、韻華（特助）、珈翔（3 人），12/11 起 BARRY、Augr、珈翔，12/12（Augr 不在）BARRY、珈翔 2 人。住宿一覽同步更新。</td></tr>
@@ -183,12 +188,12 @@ const $=id=>document.getElementById(id);
 const S=DATA.sites,DY=DATA.days;
 const md=s=>s.split('/').map(Number),cmp=(a,b)=>{const x=md(a),y=md(b);return x[0]-y[0]||x[1]-y[1]};
 const gm=a=>`<a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" title="${a}">📍</a>`;
-function goSched(s){$('sg').value='';renderDays();location.hash='sched';show('sched');
+function goSched(s){$('sg').value='';renderDays();location.hash='daily';show('daily');
  setTimeout(()=>{const row=document.getElementById('day-'+s.d.replace('/','-'));if(!row)return;row.scrollIntoView({behavior:'smooth',block:'start'});
  const li=row.querySelector(`li[data-n="${s.name}"]`);if(li){li.classList.add('hit');setTimeout(()=>li.classList.remove('hit'),4000)}},60)}
 
 function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'overview'));show(location.hash.slice(1)||'overview');
+const route=()=>{const h=location.hash.slice(1)||'overview';const m=h.match(/^daily-(\d+-\d+)$/);show(m?'daily':h);if(m)setTimeout(()=>{const r=document.getElementById('day-'+m[1]);if(r)r.scrollIntoView({block:'start'})},80)};window.addEventListener('hashchange',route);route();
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const end=g=>DY.filter(d=>d.g===g&&d.cnt>0).map(d=>d.d).sort(cmp).pop();
 S.forEach((s,i)=>{s.i=i});
@@ -320,14 +325,14 @@ function routeMap(svg,L,g,W,asp,mode){svg.innerHTML='';svg._lb=[];if(!L.length)r
 }
 ['A','C','B'].forEach(g=>{const L=ord(g);if(!L.length)return;$('ovh'+g).innerHTML=`<span class="tag t${g}">${g} 組 ${RG[g]}</span> ${L.length} 站／${sum(L,s=>s.n)} 台`;$('ovs'+g).textContent=`${L[0].d} ～ ${L[L.length-1].d}｜${[...new Set(L.map(s=>s.pref.replace(/[都府県]$/,'')))].join('→')}`;routeMap($('ov'+g),L,g,520,1,'all')});
 
-{const N8={A:'俊聰、Paul、James',B:'Marco、韻華（小葉）、鈞尉',C:'亞文、韻華（特助）、Augr'};const ppl=(dd,g)=>{if(dd==='12/6')return '俊聰、鈞尉（12/6 抵達）';if(dd==='12/7')return N8[g]+'（12/8 出發組）';if(dd==='12/8'&&g==='C')return 'BARRY、韻華（特助）、Augr（亞文回東京，12/9 返台）';if(g==='C'){const k={'12/9':'BARRY、韻華（特助）、Augr、珈翔（晚上到名古屋會合）','12/10':'BARRY、珈翔、Augr（待確認）','12/11':'BARRY、Augr、珈翔','12/12':'BARRY、珈翔、Augr（待確認）'}[dd];if(k)return k}return MEMD(dd,g)};
+{const N8={A:'俊聰、Paul、James',B:'Marco、韻華（小葉）、鈞尉',C:'亞文、韻華（特助）、Augr'};const ppl=(dd,g)=>{if(dd==='12/6')return '俊聰、鈞尉（12/6 抵達）';if(dd==='12/7')return PMX['12/7'][g]||'';if(dd==='12/8'&&g==='C')return '亞文、韻華（特助）、Augr（BARRY 晚上會合，亞文 12/9 返台）';if(g==='C'){const k={'12/9':'BARRY、韻華（特助）、Augr、珈翔（晚上到名古屋會合）','12/10':'BARRY、珈翔、Augr（待確認）','12/11':'BARRY、Augr、珈翔','12/12':'BARRY、珈翔、Augr（待確認）'}[dd];if(k)return k}return MEMD(dd,g)};
  const n=x=>x.replace(/（晚上.*?）|（亞文.*?）|（12\/.*?）|（待確認）/g,'').replace(/（.*?）/g,'').split('、').filter(Boolean).length;
  const DD=[...new Set(DY.filter(d=>d.g!=='S').map(d=>d.d))].sort(cmp);let nights={A:0,B:0,C:0};
- $('lodg').innerHTML=DD.map(dd=>{const w=(DY.find(d=>d.d===dd)||{}).w;const cells=['A','C','B'].map(g=>{let d=DY.find(x=>x.d===dd&&x.g===g);if(dd==='12/6'&&g!=='A')d=null;if(dd==='12/7')d={stay:'東京'};if(!d)return '<td class="ret">—</td>';
+ $('lodg').innerHTML=DD.map(dd=>{const w=(DY.find(d=>d.d===dd)||{}).w;const cells=['A','C','B'].map(g=>{let d=DY.find(x=>x.d===dd&&x.g===g);if(dd==='12/6'&&g!=='A')d=null;if(dd==='12/7')d=PMX['12/7'][g]?{stay:'東京'}:null;if(!d)return '<td class="ret">—</td>';
    if(/返程/.test(d.stay))return `<td class="ret">返程（不住宿）<div class="who">${ppl(dd,g)}</div></td>`;nights[g]++;
    const p=ppl(dd,g);return `<td>🏨 <b>${spf(d.stay)}</b>${dd==='12/6'&&g!=='A'?'':''}<div class="who">${p}（${n(p)} 人）</div></td>`}).join('');
   return `<tr${w==='日'?' style="background:#fff8f0"':''}><td style="white-space:nowrap"><b>${dd}</b>（${w}）</td>${cells}</tr>`}).join('');
- $('lodgsum').textContent=`住宿晚數：A 組 ${nights.A} 晚、C 組 ${nights.C} 晚、B 組 ${nights.B} 晚（12/7 晚為 12/8 從東京出發的三組人員；週日列以淺橘色標示）`}
+ $('lodgsum').textContent=`住宿晚數：A 組 ${nights.A} 晚、C 組 ${nights.C} 晚、B 組 ${nights.B} 晚（12/7 為當日作業人員；週日列以淺橘色標示）`}
 $('sg').onchange=renderDays;renderDays();
 [...new Set(S.map(s=>s.pref))].forEach(p=>$('fp').insertAdjacentHTML('beforeend',`<option>${p}</option>`));
 function renderList(){const g=$('fg').value,p=$('fp').value,q=$('fq').value.trim();
