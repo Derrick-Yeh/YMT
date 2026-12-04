@@ -14,7 +14,7 @@ main{padding:16px 24px 32px;max-width:1400px;margin:0 auto}section{display:none}
 .g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:14px}@media(max-width:900px){.g2{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h2{font-size:15px;margin:0 0 10px}
 .rmap{width:100%;height:auto;display:block;background:#f4f6f9;border-radius:6px;margin-top:6px}.rmap .pref{stroke:#fff;stroke-width:.5}.rmap text{paint-order:stroke;stroke:#fff;stroke-width:3px;font-family:inherit}
-.lodg td{vertical-align:top}.lodg .who{font-size:12px;color:var(--mute)}.lodg .ret{color:var(--mute)}
+[data-p] .rmap.dm{max-width:520px}.lodg td{vertical-align:top}.lodg .who{font-size:12px;color:var(--mute)}.lodg .ret{color:var(--mute)}
 .ovm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ovm>div{border:1px solid #e9ecef;border-radius:8px;padding:8px}.ovm h3{margin:0 0 4px;font-size:14px}.ovm .s{font-size:12px;color:var(--mute)}
 @media(max-width:900px){.ovm{grid-template-columns:1fr}}
 .pref{stroke:#fff;stroke-width:.6}.bub{fill:#1c7ed6;fill-opacity:.85;stroke:#fff;stroke-width:1;cursor:pointer}
@@ -79,7 +79,7 @@ details.dtl{margin-top:6px;font-size:12px}details.dtl summary{cursor:pointer;col
 nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-width:700px){header{padding:10px 12px 0}nav a{padding:8px 10px;font-size:14px}main{padding:12px}}
 </style></head><body>
 <header><h1>YMT（ヤマト運輸）充電設備 日本站點分佈｜12 月站點維修</h1><p>ETG-JP｜站點清單 YMT 2026/12/2｜12/7 起外縣市（從東京出發）、12/15 起關東由外往內收斂（東京都最後）；12/21 全部完成、12/22 預備（週六下午預留、週日休）</p>
-<nav><a href="#overview" data-v="overview">全國總覽</a><a href="#prefs" data-v="prefs">各都縣</a><a href="#list" data-v="list">站點清單</a><a href="#sched" data-v="sched">維修排程（北・中・南）</a><a href="#daily" data-v="daily">每日行程</a><a href="#log" data-v="log">版本紀錄／資料來源</a><a href="2026-11.html" style="border-bottom:3px dashed #adb5bd">11 月巡檢（封存）</a></nav></header>
+<nav><a href="#dA" data-v="dA">每日行程 A</a><a href="#dB" data-v="dB">每日行程 B</a><a href="#dC" data-v="dC">每日行程 C</a><a href="#overview" data-v="overview">全國總覽</a><a href="#prefs" data-v="prefs">各都縣</a><a href="#list" data-v="list">站點清單</a><a href="#sched" data-v="sched">維修排程（北・中・南）</a><a href="#log" data-v="log">版本紀錄／資料來源</a><a href="2026-11.html" style="border-bottom:3px dashed #adb5bd">11 月巡檢（封存）</a></nav></header>
 <main>
 <section id="v-overview">
  <div class="kpis" id="kpis"></div>
@@ -105,6 +105,15 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 
 
 </section>
+<section id="v-dA">
+ <div class="card"><h2><span class="tag tA">A 組</span> 每日行程（北部） <span style="font-weight:400;color:var(--mute);font-size:12px">直接連結：derrick-yeh.github.io/YMT/daily-a.html</span></h2><div id="daysA" data-p="A"></div></div>
+</section>
+<section id="v-dB">
+ <div class="card"><h2><span class="tag tB">B 組</span> 每日行程（南部） <span style="font-weight:400;color:var(--mute);font-size:12px">直接連結：derrick-yeh.github.io/YMT/daily-b.html</span></h2><div id="daysB" data-p="B"></div></div>
+</section>
+<section id="v-dC">
+ <div class="card"><h2><span class="tag tC">C 組</span> 每日行程（中部） <span style="font-weight:400;color:var(--mute);font-size:12px">直接連結：derrick-yeh.github.io/YMT/daily-c.html</span></h2><div id="daysC" data-p="C"></div></div>
+</section>
 <section id="v-daily">
  <div class="card"><h2>每日行程 <span style="font-weight:400;color:var(--mute);font-size:12px">直接連結：derrick-yeh.github.io/YMT/daily.html</span></h2><div class="filt"><select id="sg"><option value="">三組（北・中・南）</option><option value="A">只看 A 組（北部）</option><option value="C">只看 C 組（中部）</option><option value="B">只看 B 組（南部）</option></select></div><div id="days"></div></div>
 </section>
@@ -115,6 +124,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <section id="v-log">
  <div class="card"><h2>資料來源</h2><div class="note">ETG-JP｜站點清單：YMT 2026/12/2 版（114 站／632 台；香川センター 3 台併入松山南営業所處理）。排程由 eTreego 規劃，交通時間為估算，出發前請以乗換案内／Google Maps 再確認。地圖位置為市區町村概略位置，實際地址以清單為準。客戶聯絡人等資訊不公開於本網頁。</div></div>
  <div class="card"><h2>版本紀錄</h2><table><thead><tr><th style="width:150px">更新時間</th><th>更新內容</th></tr></thead><tbody>
+  <tr><td><b>2026/12/04 17:00</b></td><td>每日行程拆成 A・B・C 三個獨立分頁並移到最前面（網址 daily-a.html／daily-b.html／daily-c.html，或 #dA-12-15 直接跳到該日）；每日行程移除 12/6。</td></tr>
   <tr><td><b>2026/12/04 16:50</b></td><td>「每日行程」獨立成分頁，可直接開啟：derrick-yeh.github.io/YMT/daily.html（或 #daily；#daily-12-15 直接跳到該日）。</td></tr>
   <tr><td><b>2026/12/04 16:40</b></td><td>住宿一覽 12/7、12/8 人員改依當日分組：12/7 A 組亞文・鈞尉・Paul・韻華（特助）、B 組俊聰・韻華（小葉）・Augr；12/8 C 組亞文・韻華（特助）・Augr＋BARRY 會合。</td></tr>
   <tr><td><b>2026/12/04 16:25</b></td><td>維修排程移除「規劃原則」與「租車區間」區塊（取還車資訊仍見每日卡片與細部時程）。</td></tr>
@@ -188,12 +198,12 @@ const $=id=>document.getElementById(id);
 const S=DATA.sites,DY=DATA.days;
 const md=s=>s.split('/').map(Number),cmp=(a,b)=>{const x=md(a),y=md(b);return x[0]-y[0]||x[1]-y[1]};
 const gm=a=>`<a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" title="${a}">📍</a>`;
-function goSched(s){$('sg').value='';renderDays();location.hash='daily';show('daily');
- setTimeout(()=>{const row=document.getElementById('day-'+s.d.replace('/','-'));if(!row)return;row.scrollIntoView({behavior:'smooth',block:'start'});
+function goSched(s){location.hash='d'+s.g;show('d'+s.g);
+ setTimeout(()=>{const row=document.getElementById(s.g+'day-'+s.d.replace('/','-'));if(!row)return;row.scrollIntoView({behavior:'smooth',block:'start'});
  const li=row.querySelector(`li[data-n="${s.name}"]`);if(li){li.classList.add('hit');setTimeout(()=>li.classList.remove('hit'),4000)}},60)}
 
 function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
-const route=()=>{const h=location.hash.slice(1)||'overview';const m=h.match(/^daily-(\d+-\d+)$/);show(m?'daily':h);if(m)setTimeout(()=>{const r=document.getElementById('day-'+m[1]);if(r)r.scrollIntoView({block:'start'})},80)};window.addEventListener('hashchange',route);route();
+const route=()=>{const h=location.hash.slice(1)||'dA';const m=h.match(/^d([ABC])-(\d+-\d+)$/)||h.match(/^daily-()(\d+-\d+)$/);show(m?(m[1]?'d'+m[1]:'daily'):h);if(m)setTimeout(()=>{const r=document.getElementById((m[1]||'')+'day-'+m[2]);if(r)r.scrollIntoView({block:'start'})},80)};window.addEventListener('hashchange',route);route();
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const end=g=>DY.filter(d=>d.g===g&&d.cnt>0).map(d=>d.d).sort(cmp).pop();
 S.forEach((s,i)=>{s.i=i});
@@ -289,8 +299,8 @@ const PM={'12/7':{A:'亞文、鈞尉、Paul、韻華（特助）',B:'俊聰、�
 document.querySelectorAll('.gpre').forEach(tb=>tb.innerHTML=['12/7','12/8'].flatMap(dd=>['A','C','B'].filter(g=>PM[dd][g]).map(g=>{const L=ord(g).filter(s=>s.d===dd);const d=DY.find(x=>x.d===dd&&x.g===g)||{};return `<tr><td><b>${dd}</b>（${d.w||''}）</td><td><span class="tag t${g}">${g} 組</span></td><td>${PM[dd][g]}</td><td>${L.map(s=>s.short).join('、')}<div class="addr">${[...new Set(L.map(s=>s.pref))].join('・')}</div></td><td style="text-align:right"><b>${L.length}</b> 站／<b>${sum(L,s=>s.n)}</b> 台</td><td class="addr">${/取車】/.test(d.tr||'')?'🚗 開車（'+d.tr.replace(/【.*?】/,'').trim()+' 取車）':(d.tr||'—')}<br>🏨 ${d.stay||''}</td></tr>`})).join(''));
 const rent=[];DY.forEach(d=>{const m=d.tr.match(/【([ABC]-\d) (.+?) 取車】(.+)/);if(m)rent.push({g:d.g,id:m[1],area:m[2],from:`${d.d}（${d.w}） ${m[3].split('／')[0]}`});const r=d.tr.match(/【([ABC]-\d) 還車】(.+)/);if(r){const x=rent.find(z=>z.id===r[1]);if(x)x.to=`${d.d}（${d.w}） ${r[2]}`}});
 const RO={A:0,C:1,B:2};rent.sort((a,b)=>RO[a.g]-RO[b.g]||a.id.localeCompare(b.id));if($('rent'))$('rent').innerHTML=rent.map(r=>`<tr><td><span class="tag t${r.g}">${r.id}</span> <small>${RG[r.g]}</small></td><td>${r.area}</td><td>${r.from}</td><td>${r.to||''}</td></tr>`).join('');
-function renderDays(){const fg=$('sg').value,G0=fg?[fg]:['A','C','B'];
- $('days').innerHTML=DL.map(dd=>{const w=(DY.find(d=>d.d===dd)||{}).w;const G=(!fg&&DY.some(x=>x.d===dd&&x.g==='S'))?['S',...G0]:G0;
+function renderDays(fgO,tgt){const fg=fgO!==undefined?fgO:$('sg').value,G0=fg?[fg]:['A','C','B'];const T=tgt||$('days'),PRE=T.dataset.p||'';
+ T.innerHTML=DL.filter(dd=>dd!=='12/6'&&(!fg||DY.some(x=>x.d===dd&&x.g===fg))).map(dd=>{const w=(DY.find(d=>d.d===dd)||{}).w;const G=(!fg&&DY.some(x=>x.d===dd&&x.g==='S'))?['S',...G0]:G0;
   const cell=g=>{const d=DY.find(x=>x.d===dd&&x.g===g);if(!d)return `<div class="gc ${g} off"><div class="hd"><span class="tag t${g}">${g}</span> —</div></div>`;
    const ss=ord(g).filter(s=>s.d===dd);
 
@@ -303,8 +313,8 @@ function renderDays(){const fg=$('sg').value,G0=fg?[fg]:['A','C','B'];
    const trs=d.tr&&d.tr!=='—'?(/取車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 取車】/,'取車 $1：'):/還車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 還車】/,'還車：').replace(/／【.*?還車】/,'／還車：'):(d.tr.startsWith('🚃')?d.tr:'🚗 開車')):'';
    const mp=ss.length?`<svg class="rmap dm" data-d="${dd}" data-g="${g}"></svg>`:'';
    return `<div class="gc ${g}${ss.length?'':' off'}"><div class="hd"><span class="tag t${g}">${g==='S'?'先發':g+' '+RG[g]}</span> ${ss.length?`${d.cnt} 站／${d.u} 台`:''}${bd}${(m=>m?` <span class="jb mid">👥 ${m[1]} 人（Augr 不在）</span>`:'')((d.note||'').match(/本日 C 組 (\d) 人/))}</div>${list}${mp}<div class="ft">${trs?trs+'　':''}🏨 ${/返程/.test(d.stay)?d.stay:spf(d.stay)}</div>${tl}</div>`};
-  return `<div class="sd${w==='日'?' sun':''}" id="day-${dd.replace('/','-')}" style="grid-template-columns:80px repeat(${G.length},minmax(0,1fr))"><div class="sdh"><b>${dd}</b><small>（${w}）</small></div>${G.map(cell).join('')}</div>`}).join('');
- document.querySelectorAll('svg.dm').forEach(sv=>{const g=sv.dataset.g;routeMap(sv,ord(g).filter(s=>s.d===sv.dataset.d),g,320,2.3,'day')})}
+  return `<div class="sd${w==='日'?' sun':''}" id="${PRE}day-${dd.replace('/','-')}" style="grid-template-columns:80px repeat(${G.length},minmax(0,1fr))"><div class="sdh"><b>${dd}</b><small>（${w}）</small></div>${G.map(cell).join('')}</div>`}).join('');
+ T.querySelectorAll('svg.dm').forEach(sv=>{const g=sv.dataset.g;routeMap(sv,ord(g).filter(s=>s.d===sv.dataset.d),g,320,2.3,'day')})}
 
 const PB=DATA.prefs.map(p=>{const a=[999,-999,999,-999];p.pts.forEach(([x,y])=>{if(x<a[0])a[0]=x;if(x>a[1])a[1]=x;if(y<a[2])a[2]=y;if(y>a[3])a[3]=y});return a});
 function fitBox(L,asp,minSpan,padF){let x0=Math.min(...L.map(s=>s.lon)),x1=Math.max(...L.map(s=>s.lon)),y0=Math.min(...L.map(s=>s.lat)),y1=Math.max(...L.map(s=>s.lat));
@@ -333,7 +343,7 @@ function routeMap(svg,L,g,W,asp,mode){svg.innerHTML='';svg._lb=[];if(!L.length)r
    const p=ppl(dd,g);return `<td>🏨 <b>${spf(d.stay)}</b>${dd==='12/6'&&g!=='A'?'':''}<div class="who">${p}（${n(p)} 人）</div></td>`}).join('');
   return `<tr${w==='日'?' style="background:#fff8f0"':''}><td style="white-space:nowrap"><b>${dd}</b>（${w}）</td>${cells}</tr>`}).join('');
  $('lodgsum').textContent=`住宿晚數：A 組 ${nights.A} 晚、C 組 ${nights.C} 晚、B 組 ${nights.B} 晚（12/7 為當日作業人員；週日列以淺橘色標示）`}
-$('sg').onchange=renderDays;renderDays();
+$('sg').onchange=()=>renderDays();renderDays();['A','B','C'].forEach(g=>renderDays(g,$('days'+g)));
 [...new Set(S.map(s=>s.pref))].forEach(p=>$('fp').insertAdjacentHTML('beforeend',`<option>${p}</option>`));
 function renderList(){const g=$('fg').value,p=$('fp').value,q=$('fq').value.trim();
  const L=S.filter(s=>(!g||s.g===g)&&(!p||s.pref===p)&&(!q||(s.name+s.addr).includes(q))).sort((a,b)=>cmp(a.d,b.d)||a.g.localeCompare(b.g)||a.o-b.o);
