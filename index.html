@@ -13,6 +13,9 @@ main{padding:16px 24px 32px;max-width:1400px;margin:0 auto}section{display:none}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.kpi b{display:block;font-size:26px}.kpi span{font-size:12px;color:var(--mute)}
 .g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:14px}@media(max-width:900px){.g2{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h2{font-size:15px;margin:0 0 10px}
+.rmap{width:100%;height:auto;display:block;background:#f4f6f9;border-radius:6px;margin-top:6px}.rmap .pref{stroke:#fff;stroke-width:.5}.rmap text{paint-order:stroke;stroke:#fff;stroke-width:3px;font-family:inherit}
+.ovm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ovm>div{border:1px solid #e9ecef;border-radius:8px;padding:8px}.ovm h3{margin:0 0 4px;font-size:14px}.ovm .s{font-size:12px;color:var(--mute)}
+@media(max-width:900px){.ovm{grid-template-columns:1fr}}
 .pref{stroke:#fff;stroke-width:.6}.bub{fill:#1c7ed6;fill-opacity:.85;stroke:#fff;stroke-width:1;cursor:pointer}
 .bub:hover,.bub.on{fill-opacity:1;stroke:#000;stroke-width:2}
 .lbl{font-size:11px;fill:#222;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
@@ -96,6 +99,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 </section>
 <section id="v-sched">
  <div class="card" style="margin-bottom:14px"><h2>分組總覽（北・中・南）</h2><div style="overflow-x:auto"><table><thead><tr><th>位置</th><th>組</th><th>成員</th><th>區域</th><th style="text-align:right">站數／台數</th><th>完成日</th></tr></thead><tbody class="gsum"></tbody></table></div><h2 style="margin-top:14px">12/7、12/8 從東京出發（當日人員）</h2><div style="overflow-x:auto"><table><thead><tr><th>日期</th><th>組</th><th>當日成員</th><th>站點</th><th style="text-align:right">站數／台數</th><th>交通／當晚</th></tr></thead><tbody class="gpre"></tbody></table></div><div class="note"><b style="color:#c2410c">人員異動：Augr 12/10、12/12 不在，C 組當天 2 人（BARRY、韻華（小葉））照原排程作業。</b><br>12/8 起 A、B 組為固定成員（A＝俊聰、Paul、James；B＝Marco、韻華（特助）、鈞尉）；C 組 12/9 起 BARRY 加入為固定成員（亞文 12/9 回台灣）。</div></div>
+ <div class="card" style="margin-bottom:14px"><h2>各組整體行程路線圖 <span style="font-weight:400;color:var(--mute);font-size:12px">實線＝當日作業順序｜虛線＝隔日移動｜標籤＝日期｜點站點→跳到當天</span></h2><div class="ovm"><div><h3 id="ovhA"></h3><div class="s" id="ovsA"></div><svg class="rmap" id="ovA"></svg></div><div><h3 id="ovhC"></h3><div class="s" id="ovsC"></div><svg class="rmap" id="ovC"></svg></div><div><h3 id="ovhB"></h3><div class="s" id="ovsB"></div><svg class="rmap" id="ovB"></svg></div></div></div>
  <div class="card"><h2>規劃原則</h2><ul class="asm">
   <li><b>期間：</b>全案 <b>12/21（一）完成</b>，12/22 預備：<b>B・C 組 12/19（六）完成各自區域，12/21 支援 A 組做東京都</b>。<b>週六（12/12、12/19）只排上午，下午預留處理當週問題站點</b>；週日（12/13、12/20）休息，可移動。<b>12/7～12/9 不排東京・神奈川・埼玉・千葉</b>：12/7 從東京出發、當日回東京（A 組栃木 3 站、B 組茨城 3 站＋いわき）；12/8 從東京出發、住外縣市（A 組郡山 2 站＋宮城センター、B 組岡山・倉敷、C 組甲府・韮崎・岡谷，BARRY 晚上在名古屋會合；亞文 12/9 回台灣）。<b>1 都 3 縣由外往內收斂，東京都最後</b>：埼玉・千葉（A 組 12/15～12/18）、神奈川（C 組 12/17～12/18、A 組 12/19 川崎）先做；<b>東京都 12/21 由三組分擔</b>：A 組大田羽田・品川・渋谷，B 組世田谷奥沢・三軒茶屋・代田，C 組練馬高野台・板橋北。C 組 12/19 做日野・富士桂。</li>
   <li><b>分工（北・中・南）：</b>三組各 3 人。<b>北部 A 組</b>（<span id="memA"></span>）：栃木（12/7）、宮城・福島、新潟、長野、北陸，12/15 起埼玉・千葉，再收斂到東京都；<b>中部 C 組</b>（<span id="memC"></span>）：山梨・岡谷、東海、近畿，12/17 起神奈川，再支援東京都・富士桂；<b>南部 B 組</b>（<span id="memB"></span>）：茨城・いわき（12/7）、岡山・山陰・四國、廣島・山口、九州。</li>
@@ -115,6 +119,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <section id="v-log">
  <div class="card"><h2>資料來源</h2><div class="note">ETG-JP｜站點清單：YMT 2026/12/2 版（114 站／632 台；香川センター 3 台併入松山南営業所處理）。排程由 eTreego 規劃，交通時間為估算，出發前請以乗換案内／Google Maps 再確認。地圖位置為市區町村概略位置，實際地址以清單為準。客戶聯絡人等資訊不公開於本網頁。</div></div>
  <div class="card"><h2>版本紀錄</h2><table><thead><tr><th style="width:150px">更新時間</th><th>更新內容</th></tr></thead><tbody>
+  <tr><td><b>2026/12/04 14:50</b></td><td>維修排程新增「各組整體行程路線圖」（A・C・B 三張，實線＝當日作業順序、虛線＝隔日移動、標示日期，點站點跳到當天），每日行程卡片新增當日路線小地圖（依作業順序編號）。</td></tr>
   <tr><td><b>2026/12/04 14:30</b></td><td>全部行程站點順序調整：每日第一站先做當天最多台（6 台以上）的站點，其餘依車程最短排序（A 12/15～12/18、12/21；B 12/8、12/16、12/18、12/19；C 12/9、12/11、12/12、12/14、12/15、12/17）。搭電車跨城市日依路線順序不變。</td></tr>
   <tr><td><b>2026/12/04 14:10</b></td><td>B 組 12/19 路線改為由北往南不走回頭路：12/17 島原・尾上・川內（住川內），12/18 鹿屋東・鹿屋・志比田・日南（住宮崎），12/19 宮崎→日向→花ヶ島→宮崎空港還車，12:05 完工後搭機回羽田。</td></tr>
   <tr><td><b>2026/12/04 13:55</b></td><td>C 組 12/11 降至 30 台以下：京都平野（11 台）移至 12/16（明石、高砂後往東，京都駅還車、住京都），12/11 剩香芝・城陽・大津大萱（28 台）；12/17 京都 07:00 新幹線至新橫濱後做神奈川。</td></tr>
@@ -289,8 +294,29 @@ function renderDays(){const fg=$('sg').value,G0=fg?[fg]:['A','C','B'];
    const PF=[...new Set(ss.map(s=>s.pref))];const list=ss.length?`<div class="pf">${PF.join('・')}</div><ul class="sl2">${am.map(li).join('')}${LU?`<li class="lu">🍱 ${LU.t0}–${LU.t1} 午休</li>`:''}${pm.map(li).join('')}</ul>`:`<div class="st">${d.note||'—'}</div>`;
    const tl=ST.length?`<details class="dtl"><summary>細部時程</summary>${d.note?`<div class="st" style="margin:4px 0">ℹ ${d.note}</div>`:''}${J.flags?`<div class="warn">${J.flags}</div>`:''}<table>${ST.map(x=>`<tr class="${x.typ==='作業'?'w':(x.typ==='取車'||x.typ==='還車')?'r':''}"><td style="white-space:nowrap">${x.t0}${x.t1!==x.t0?'–'+x.t1:''}</td><td>${x.typ}</td><td>${x.frm===x.to?x.frm:x.frm+' → '+x.to}${x.km?`（約 ${x.km} km）`:''}</td><td>${x.mins?x.mins+' 分':''}</td><td>${x.desc}</td></tr>`).join('')}</table></details>`:'';
    const trs=d.tr&&d.tr!=='—'?(/取車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 取車】/,'取車 $1：'):/還車】/.test(d.tr)?'🚗 '+d.tr.replace(/【(.+?) 還車】/,'還車：').replace(/／【.*?還車】/,'／還車：'):(d.tr.startsWith('🚃')?d.tr:'🚗 開車')):'';
-   return `<div class="gc ${g}${ss.length?'':' off'}"><div class="hd"><span class="tag t${g}">${g==='S'?'先發':g+' '+RG[g]}</span> ${ss.length?`${d.cnt} 站／${d.u} 台`:''}${bd}${/2 人/.test(d.note||'')?' <span class="jb mid">👥 2 人（Augr 不在）</span>':''}</div>${list}<div class="ft">${trs?trs+'　':''}🏨 ${d.stay}</div>${tl}</div>`};
-  return `<div class="sd${w==='日'?' sun':''}" id="day-${dd.replace('/','-')}" style="grid-template-columns:80px repeat(${G.length},minmax(0,1fr))"><div class="sdh"><b>${dd}</b><small>（${w}）</small></div>${G.map(cell).join('')}</div>`}).join('')}
+   const mp=ss.length?`<svg class="rmap dm" data-d="${dd}" data-g="${g}"></svg>`:'';
+   return `<div class="gc ${g}${ss.length?'':' off'}"><div class="hd"><span class="tag t${g}">${g==='S'?'先發':g+' '+RG[g]}</span> ${ss.length?`${d.cnt} 站／${d.u} 台`:''}${bd}${/2 人/.test(d.note||'')?' <span class="jb mid">👥 2 人（Augr 不在）</span>':''}</div>${list}${mp}<div class="ft">${trs?trs+'　':''}🏨 ${d.stay}</div>${tl}</div>`};
+  return `<div class="sd${w==='日'?' sun':''}" id="day-${dd.replace('/','-')}" style="grid-template-columns:80px repeat(${G.length},minmax(0,1fr))"><div class="sdh"><b>${dd}</b><small>（${w}）</small></div>${G.map(cell).join('')}</div>`}).join('');
+ document.querySelectorAll('svg.dm').forEach(sv=>{const g=sv.dataset.g;routeMap(sv,ord(g).filter(s=>s.d===sv.dataset.d),g,320,2.3,'day')})}
+
+const PB=DATA.prefs.map(p=>{const a=[999,-999,999,-999];p.pts.forEach(([x,y])=>{if(x<a[0])a[0]=x;if(x>a[1])a[1]=x;if(y<a[2])a[2]=y;if(y>a[3])a[3]=y});return a});
+function fitBox(L,asp,minSpan,padF){let x0=Math.min(...L.map(s=>s.lon)),x1=Math.max(...L.map(s=>s.lon)),y0=Math.min(...L.map(s=>s.lat)),y1=Math.max(...L.map(s=>s.lat));
+ let w=Math.max((x1-x0)*K,minSpan),h=Math.max(y1-y0,minSpan/asp);w*=1+padF*2;h*=1+padF*2;if(w/h<asp)w=h*asp;else h=w/asp;const cx=(x0+x1)/2,cy=(y0+y1)/2;return[cx-w/K/2,cx+w/K/2,cy-h/2,cy+h/2]}
+function routeMap(svg,L,g,W,asp,mode){svg.innerHTML='';svg._lb=[];if(!L.length)return;const box=fitBox(L,asp,mode==='day'?0.12:0.6,mode==='day'?0.28:0.08),{H,P}=proj(box,W);svg.setAttribute('viewBox',`0 0 ${W} ${H|0}`);
+ const sc=W/((box[1]-box[0])*K);const fs=mode==='day'?11:10;
+ DATA.prefs.forEach((p,i)=>{const b=PB[i];if(b[1]<box[0]||b[0]>box[1]||b[3]<box[2]||b[2]>box[3])return;el('path',{d:'M'+p.pts.map(q=>P(q[0],q[1]).map(v=>v.toFixed(1)).join(',')).join('L')+'Z',class:'pref',fill:'#e6e8eb'},svg)});
+ const xy=L.map(s=>P(s.lon,s.lat));
+ for(let i=1;i<L.length;i++){const same=L[i].d===L[i-1].d;el('line',{x1:xy[i-1][0],y1:xy[i-1][1],x2:xy[i][0],y2:xy[i][1],stroke:COL[g],'stroke-width':same?2:1.3,'stroke-dasharray':same?'':'4 3','stroke-opacity':same?.9:.55},svg)}
+ const seen={};L.forEach((s,i)=>{const [x,y]=xy[i];const r=mode==='day'?Math.max(7,Math.min(13,4+Math.sqrt(s.n)*1.8)):Math.max(3,Math.min(8,2+Math.sqrt(s.n)));
+  const c=el('circle',{cx:x,cy:y,r,fill:COL[g],'fill-opacity':.88,stroke:'#fff','stroke-width':1.2},svg);c.style.cursor='pointer';
+  c.addEventListener('mousemove',ev=>showTip(ev,`<b>${s.d}（${s.w}）第 ${s.o} 站</b><br>${s.name}（${s.n} 台）<br>${s.addr}`));c.addEventListener('mouseleave',hideTip);
+  if(mode!=='day')c.addEventListener('click',()=>{hideTip();goSched(s)});
+  if(mode==='day'){const t=el('text',{x,y:y+4,'text-anchor':'middle','font-size':fs,fill:'#fff',style:'stroke:none;font-weight:700'},svg);t.textContent=s.o;
+   const left=x>W*0.62;let ly=y+4;const lx=left?x-r-3:x+r+3;while(svg._lb&&svg._lb.some(q=>Math.abs(q[1]-ly)<fs+1&&Math.abs(q[0]-lx)<90))ly+=fs+2;(svg._lb=svg._lb||[]).push([lx,ly]);
+   const lb=el('text',{x:lx,y:ly,'font-size':fs,fill:'#333','text-anchor':left?'end':'start'},svg);lb.textContent=`${s.short} ${s.n}台`}
+  else if(!seen[s.d]){seen[s.d]=1;const lb=el('text',{x:x+r+2,y:y-r,'font-size':fs,fill:COL[g],style:'font-weight:700'},svg);lb.textContent=s.d}});
+}
+['A','C','B'].forEach(g=>{const L=ord(g);if(!L.length)return;$('ovh'+g).innerHTML=`<span class="tag t${g}">${g} 組 ${RG[g]}</span> ${L.length} 站／${sum(L,s=>s.n)} 台`;$('ovs'+g).textContent=`${L[0].d} ～ ${L[L.length-1].d}｜${[...new Set(L.map(s=>s.pref.replace(/[都府県]$/,'')))].join('→')}`;routeMap($('ov'+g),L,g,520,1,'all')});
 $('sg').onchange=renderDays;renderDays();
 [...new Set(S.map(s=>s.pref))].forEach(p=>$('fp').insertAdjacentHTML('beforeend',`<option>${p}</option>`));
 function renderList(){const g=$('fg').value,p=$('fp').value,q=$('fq').value.trim();
