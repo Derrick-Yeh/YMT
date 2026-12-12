@@ -77,6 +77,8 @@ details.dtl{margin-top:6px;font-size:12px}details.dtl summary{cursor:pointer;col
 .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;color:#fff;font-weight:700}.tA{background:#1f4e79}.tB{background:#2b8a3e}.tC{background:#7048e8}.tS{background:#e67700}
 #v-sched th,#v-list th{cursor:default}
 nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-width:700px){header{padding:10px 12px 0}nav a{padding:8px 10px;font-size:14px}main{padding:12px}}
+.sd.past{opacity:.55}.sd.past>div{text-decoration:line-through;text-decoration-color:#868e96}.sd.past .sdh::after{content:'已過';font-size:11px;color:#868e96;text-decoration:none;display:inline-block;margin-left:4px}
+.sd.today{background:#fff9db;border-radius:8px}.sd.today .sdh::after{content:'今天';font-size:11px;font-weight:700;color:#fff;background:#e67700;border-radius:10px;padding:1px 8px;margin-left:4px}
 </style></head><body>
 <header><h1>YMT（ヤマト運輸）充電設備 日本站點分佈｜12 月站點維修</h1><p>ETG-JP｜站點清單 YMT 2026/12/2｜12/7 起外縣市（從東京出發）、12/15 起關東由外往內收斂（東京都最後）；A・C 組 12/21 完成、B 組 12/23 完成（12/23 僅広島センター）（週六下午預留、週日休）</p>
 <nav><a href="#dA" data-v="dA">每日行程 A</a><a href="#dB" data-v="dB">每日行程 B</a><a href="#dC" data-v="dC">每日行程 C</a><a href="#overview" data-v="overview">全國總覽</a><a href="#prefs" data-v="prefs">各都縣</a><a href="#list" data-v="list">站點清單</a><a href="#sched" data-v="sched">維修排程（北・中・南）</a><a href="#log" data-v="log">版本紀錄／資料來源</a><a href="2026-11.html" style="border-bottom:3px dashed #adb5bd">11 月巡檢（封存）</a></nav></header>
@@ -124,6 +126,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}@media(max-wid
 <section id="v-log">
  <div class="card"><h2>資料來源</h2><div class="note">ETG-JP｜站點清單：YMT 2026/12/2 版（114 站／632 台；香川センター 3 台併入松山南営業所處理）。排程由 eTreego 規劃，交通時間為估算，出發前請以乗換案内／Google Maps 再確認。地圖位置為市區町村概略位置，實際地址以清單為準。客戶聯絡人等資訊不公開於本網頁。</div></div>
  <div class="card"><h2>版本紀錄</h2><table><thead><tr><th style="width:150px">更新時間</th><th>更新內容</th></tr></thead><tbody>
+  <tr><td><b>2026/12/12 11:55</b></td><td>每日行程 A／B／C（及三組並列）：已過日期自動加刪除線並標示「已過」，當天標示「今天」；點選每日行程 A／B／C 或開啟 daily-a／b／c 網址時，自動跳到當天行程（依日本時間判斷）。</td></tr>
   <tr><td><b>2026/12/09 15:05</b></td><td>B 組広島センター（3 台）由 12/12 移至 B 組最後一天：12/12（六）只做広島可部，10:15 回広島駅；12/22 宮崎（花ヶ島・日向）完成後宮崎空港還車，飛福岡、新幹線至広島住宿；12/23（三）上午計程車做広島センター後新幹線回東京，B 組 12/23 完成。</td></tr>
   <tr><td><b>2026/12/07 19:55</b></td><td>A 組 12/19 第 3 站營業所名稱由「東京センター」改為「大田羽田営業所」（羽田旭町 11-1 羽田クロノゲート，原東京センター 4 台），時程與台數不變。</td></tr>
   <tr><td><b>2026/12/05 21:45</b></td><td>A 組 12/19 下午加大田羽田（原東京センター 4 台，川崎後午餐再做，13:40 完工）；A 組 12/21 改為品川東海・品川大井分・世田谷奥沢（由 C 組移入）・渋谷恵比寿；C 組 12/21 改為練馬高野台・板橋北・代田・三軒茶屋。</td></tr>
@@ -361,4 +364,17 @@ function renderList(){const g=$('fg').value,p=$('fp').value,q=$('fq').value.trim
  $('tb').innerHTML=L.map(s=>`<tr><td style="white-space:nowrap">${s.d}（${s.w}）</td><td><span class="tag t${s.g}">${s.g}</span></td><td>${s.pref}</td><td>${s.name}</td><td>${s.addr}${gm(s.addr)}</td><td style="text-align:right"><b>${s.n}</b></td><td class="note" style="color:#7048e8">${s.raw||''}</td><td class="note">${s.note&&s.note!==s.raw.split('｜')[0]?s.note:''}</td></tr>`).join('');
  $('tbsum').textContent=`${L.length} 站／${sum(L,s=>s.n)} 台`}
 ['fg','fp'].forEach(id=>$(id).onchange=renderList);$('fq').oninput=renderList;renderList();
-</script></body></html>
+</script><script>
+/* 已過日期加刪除線＋點 A/B/C 自動跳到當日（以日本時間判斷） */
+(function(){
+ const j=new Date(Date.now()+9*3600e3),today=(j.getUTCMonth()+1)*100+j.getUTCDate();
+ const key=r=>{const m=r.id.match(/day-(\d+)-(\d+)$/);return m?(+m[1])*100+(+m[2]):null};
+ document.querySelectorAll('.sd[id*="day-"]').forEach(r=>{const k=key(r);if(k===null)return;r.classList.toggle('past',k<today);r.classList.toggle('today',k===today)});
+ function goToday(v){const box=document.getElementById('v-'+v);if(!box)return;const rs=[...box.querySelectorAll('.sd[id*="day-"]')];if(!rs.length)return;
+  const t=rs.find(r=>key(r)>=today)||rs[rs.length-1];setTimeout(()=>t.scrollIntoView({block:'start'}),120)}
+ const auto=()=>{const h=location.hash.slice(1)||'dA';if(/^(d[ABC]|daily)$/.test(h))goToday(h)};
+ window.addEventListener('hashchange',auto);auto();
+ document.querySelectorAll('nav a[data-v]').forEach(a=>a.addEventListener('click',()=>{if(location.hash==='#'+a.dataset.v)goToday(a.dataset.v)}));
+})();
+</script>
+</body></html>
